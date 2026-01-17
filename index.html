@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GHASSA TRAINZ | Web Vol.5</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --jkt-red: #bb0a1e;
+            --bg-body: #ffffff;
+            --bg-nav: #ffffff;
+            --text-main: #111111;
+            --card-bg: #e0ffff;
+            --border-color: #eeeeee;
+        }
+
+        body.dark-mode {
+            --bg-body: #0a0a0a;
+            --bg-nav: #141414;
+            --text-main: #f0f0f0;
+            --card-bg: #181818;
+            --border-color: #2a2a2a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; transition: all 0.3s ease; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--bg-body); color: var(--text-main); overflow-x: hidden; }
+
+        /* HEADER & NAV */
+        nav {
+            background: var(--bg-nav); padding: 10px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid var(--border-color);
+        }
+        
+        /* LOGO LINGKARAN */
+        .logo-circle {
+            width: 50px; height: 50px; border-radius: 50%;
+            border: 2px solid var(--jkt-red); object-fit: cover;
+            background: white; cursor: pointer;
+        }
+
+        .nav-actions { display: flex; gap: 12px; }
+        .btn-action {
+            background: none; border: 2px solid var(--jkt-red); color: var(--jkt-red);
+            padding: 8px 16px; border-radius: 25px; cursor: pointer;
+            font-weight: bold; font-size: 0.75rem; display: flex; align-items: center; gap: 6px;
+        }
+        .btn-action:hover { background: var(--jkt-red); color: white; }
+
+        /* MUSIC PANEL */
+        #music-panel {
+            display: none; position: fixed; top: 75px; right: 5%;
+            background: var(--card-bg); border: 1px solid var(--border-color);
+            padding: 15px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 999; width: 250px;
+        }
+        .song-item { padding: 10px; border-bottom: 1px solid var(--border-color); cursor: pointer; font-size: 0.85rem; }
+        .song-item:hover { color: var(--jkt-red); padding-left: 15px; }
+
+        /* BANNER */
+        .hero-banner img { width: 100%; height: auto; max-height: 450px; object-fit: cover; }
+
+        /* CATALOG */
+        .section-container { padding: 40px 5%; }
+        .gen-title { font-family: 'Oswald', sans-serif; font-size: 2rem; color: var(--jkt-red); margin-bottom: 25px; text-transform: uppercase; }
+        
+        .scroll-wrapper { 
+            display: flex; overflow-x: auto; gap: 20px; padding-bottom: 20px;
+            scroll-snap-type: x mandatory; scrollbar-width: none;
+        }
+        .scroll-wrapper::-webkit-scrollbar { display: none; }
+
+        /* CARD 16:9 */
+        .member-card { 
+            flex: 0 0 300px; scroll-snap-align: start; text-decoration: none; color: inherit;
+            background: var(--card-bg); border-radius: 15px; overflow: hidden; border: 1px solid var(--border-color);
+        }
+        .member-card:hover { transform: translateY(-10px); border-color: var(--jkt-red); }
+        .img-box { width: 100%; aspect-ratio: 16/9; position: relative; background: #222; }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; position: absolute; }
+
+        .card-body { padding: 15px; text-align: center; }
+        .name { font-family: 'Oswald', sans-serif; font-size: 1.1rem; font-weight: bold; }
+        .status { font-size: 0.7rem; color: var(--jkt-red); font-weight: bold; margin-top: 5px; display: block; }
+
+        /* FOOTER & EMAIL FORM */
+        footer { background: #000; color: #fff; padding: 60px 5% 30px; border-top: 5px solid var(--jkt-red); }
+        .footer-content { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 50px; }
+        
+        .feedback-form input, .feedback-form textarea {
+            width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px;
+            border: 1px solid #333; background: #111; color: white; outline: none;
+        }
+        .btn-submit {
+            width: 100%; padding: 12px; background: var(--jkt-red); border: none;
+            color: white; font-weight: bold; border-radius: 8px; cursor: pointer;
+        }
+
+        @media (max-width: 768px) { .member-card { flex: 0 0 260px; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="https://sites.google.com/view/ghsts/halaman-muka" target="_blank">
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEixm0qdvWKbkJAfVotApuBJbq2jWBEFGm48n1-D0seM1qf2M3UpAp-BYVz9px8RXRxu3HtfgdBjGU_F0BmVbBlN5UAR025FxOcxG18vI2YHs3oAeCDZqoivXf16WvsJa_OH5IV4Cwk9_-W4MHqaZzjbH57XbQrev-EmlUBiS9fAr5LBcZSKwY_83i8NWHI/s465/Screenshot_2026_0115_115112.jpg" alt="Logo" class="logo-circle">
+        </a>
+        <div class="nav-actions">
+            <button class="btn-action" onclick="toggleMusic()">🎵 MUSIC</button>
+            <button class="btn-action" onclick="toggleNightMode()">
+                <span id="mode-icon">🌙</span> <span id="mode-text">NIGHT</span>
+            </button>
+        </div>
+    </nav><div id="music-panel" style="position: fixed; top: 75px; right: 5%; background: var(--card-bg); border: 1px solid var(--border-color); padding: 0; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); z-index: 999; width: 280px; display: none; overflow: hidden;">
+        
+        <div style="padding: 15px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; background: var(--card-bg);">
+            <div>
+                <h4 style="color:var(--jkt-red); font-family:'Oswald'; margin: 0;">JKT48 Player</h4>
+                <div id="track-info" style="font-size: 0.65rem; color: var(--jkt-red); font-weight: bold; margin-top: 4px;">Pilih Lagu...</div>
+            </div>
+            <button onclick="toggleMusic()" style="background: none; border: none; color: var(--jkt-red); font-weight: bold; cursor: pointer; font-size: 1.2rem;">✕</button>
+        </div>
+
+        <div class="song-list-scroll" style="max-height: 300px; overflow-y: auto; padding: 10px; scrollbar-width: thin;">
+            <div class="song-item" onclick="playSong('Beginner\'s Gamble', '1.mp3')">1. Beginner's Gamble</div>
+            <div class="song-item" onclick="playSong('Dai Dai Dai', '2.mp3')">2. Dai Dai Dai</div>
+            <div class="song-item" onclick="playSong('City Light', '3.mp3')">3. City Light</div>
+            <div class="song-item" onclick="playSong('Dahulu', '4.mp3')">4. Dahulu</div>
+            <div class="song-item" onclick="playSong('Bunga Yang \'Kan Mekar Suatu Saat', 'bunga.mp3')">5. Bunga Yang 'Kan Mekar Suatu Saat</div>
+            <div class="song-item" onclick="playSong('Seventeen', '18.mp3')">6. Seventeen</div>
+            <div class="song-item" onclick="playSong('Oh My Pumpkin', 'pumpkin.mp3')">8. Oh My Pumpkin</div>
+            <div class="song-item" onclick="playSong('Oh My Pumpkin - JKT48V', '16.mp3')">8. Oh My Pumpkin - JKT48V (Jawa)</div>
+            <div class="song-item" onclick="playSong('Bel Sekolah Adalah Love Song', '17.mp3')">9. Bel Sekolah Adalah Love Song</div>
+            <div class="song-item" onclick="playSong('Ekor Malaikat', '13.mp3')">10. Ekor Malaikat</div>
+            <div class="song-item" onclick="playSong('Onyx', '7.mp3')">11. Onyx</div>
+            <div class="song-item" onclick="playSong('Dream', '15.mp3')">12. Dream</div>
+            <div class="song-item" onclick="playSong('Si Ulat Penakut', '10.mp3')">13. Si Ulat Penakut</div>
+            <div class="song-item" onclick="playSong('Indahnya Senyum Manismu dst.', 'indah.mp3')">14. Indahnya Senyum Manismu dst.</div>
+            <div class="song-item" onclick="playSong('Hubungan Kau Dan Aku', '14.mp3')">15. Hubungan Kau Dan Aku</div>
+            <div class="song-item" onclick="playSong('Sahabat Atau Cinta', '12.mp3')">16. Sahabat Atau Cinta</div>
+             <div class="song-item" onclick="playSong('Sang Hujan Yang Kejam', '8.mp3')">16. Sang Hujan Yang Kejam</div>
+            <div class="song-item" onclick="playSong('Go And Fight', '11.mp3')">18. Go And Fight</div>
+        </div>
+
+        <div style="padding: 15px; border-top: 1px solid var(--border-color); background: var(--card-bg); display: flex; align-items: center; gap: 10px;">
+            <button onclick="controlAudio('pause')" style="background:none; border:none; cursor:pointer; font-size:1.2rem;">⏸️</button>
+            <button onclick="controlAudio('play')" style="background:none; border:none; cursor:pointer; font-size:1.2rem;">▶️</button>
+            <input type="range" min="0" max="1" step="0.1" value="0.5" oninput="setVolume(this.value)" style="width:100%; cursor:pointer;">
+        </div>
+    </div>
+
+
+    <audio id="main-audio"></audio>
+
+    <div class="hero-banner">
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiCYSNvLwer73ZU20b2Cj-vL9iyHZTWxRWFwL6nkygz8K8uOcpA5a05kBIL7BwXE0f-BqA_xgQq8gFXPIxMuns3NqwOW14pIQya2EJ65x13atE6IEg2wFMbrUabAvuR6CPtg6Qg5AeEEJBK3MpbAKs9euMn31Y_cOtGmiXhnaO_C4Mh1Sd1wRVxM35JSsA/s720/1.jpg" alt="Ghassa Trainz">
+    </div>
+
+    <main class="section-container">
+        
+        <h2 class="gen-title">SKIN KERETA API</h2>
+        <div class="scroll-wrapper">
+            <a href="https://ghassaaddonstsa.blogspot.com/2026/01/k1-livery-first-snow-jkt48.html" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi6i9E-42-aT8KBHyuDYdQaMx8pdwyGNkwXmiGR2b_-n8vW9OxJenSWkOIHEIwI85c7Q-7dnaJkxdxvfZqOgaQT7VxwanN898BtS6N1hL5OiWGXlBG3DLW8zjc9JpHbmnmvENwGuXDR2LcO_zEawn4Q4DI-4jX32h2nH0bh5VzAfQEv8gE1TpNh3CidDASf/s1024/IMG_20260103_155826.jpg"></div>
+                <div class="card-body"><span class="name">K1 18 First Snow</span><span class="status">Ghassa Trainz</span></div>
+            </a> <a href="https://ghassaaddonstsa.blogspot.com/2025/12/skin-m-18-hut-kai-ke-80-tahun-full.html" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZsaht6lHm9_6nASe8xYjmEfXoG96-pFi6AD760YgwcIMdqjPA6Dd-RB1zZzXyJ9ZMhCrkrufoZAfiHeRJ4Rzfa1Dwg4wfpBb40OOs7NZuxklVCaYCp47CYfi4LzswGv_cBgocPUc48z5iquQ5NKPZMSRWGXPCP07w5TjbOU4rqvIJVeT52QNX6Bb_xkg/s400/IMG_20251222_185006.webp"></div>
+                <div class="card-body"><span class="name">M 18 80TH KAI</span><span class="status">Ghassa Trainz</span></div>
+            </a>
+            <a href="https://sites.google.com/view/ghassatrainzid/halaman-muka" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSk9xTMlrFt-l31weng2ujnwO2bDWAC3g48HErjspbdfpBif8awW0DDVEoixjErixxo8Xhp0jWoYyn7SL1YV-gTr6UVNZS8ptqZMkToi0D1bIIivPZNn-8ztME1Pb97Nd6sB6syWViRaB1ZBpboBzBeBvT-vO2-cUEmVhJ9ja9hJlGyL4QDzdgweMZT6Q/s1422/IMG_20260117_201618.jpg"></div>
+                <div class="card-body"><span class="name">Lainnya</span><span class="status">Ghassa Trainz</span></div>
+            </a>
+        </div>
+            
+        </div>
+
+        <h2 class="gen-title" style="margin-top:50px;">mentahan skin ka</h2>
+        <div class="scroll-wrapper">
+            <a href="https://mentahanskin.blogspot.com/2025/12/cc206-nataru-20252026.html" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLB_OW_kjU8kY3AwdIcDPhqgpKJlj9qnfEubCpg8AhnV8JOn1eRxH7_lRxzwrtCjiVgmfQMMUGRTboLrEU9eZLWqMFsEJl_AGShpajWJudcI3FV9TB7cRsgKg0Dub7MYxckxwHLt_z6MdxBZTkIO1aYp0feIrsM_BpO9lazfNKZ2ugmCjlrSdYs2NzWm4/s1280/IMG_20251223_122145.jpg"></div>
+                <div class="card-body"><span class="name">CC206 NATARU 2026</span><span class="status">GHASSA TRAINZ</span></div>
+            </a>
+            <a href="https://ghassaaddonstsa.blogspot.com/2025/12/skin-m-18-hut-kai-ke-80-tahun-full.html" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhPnM-ZAzC9-ca7xNy9ese208iQGCZTZrdsl4vgcB4wVm0liTmL_Q3T1ZcEXfFdTyXYgC1EKmoBrVP23hSIwB3ZUAzIhNn8KntFg-6kVqiXFlgFKwJm-ip1Wxf1A5DnAzJxKAjKl2MJtVFWevgeZ26E9YhfYz3TVlMlauZxdp2e2DKE21zCDBgsxGCpRB0/s1024/IMG_20251214_233046.jpg"></div>
+                <div class="card-body"><span class="name">NATARU JUMBO 2026</span><span class="status">GHASSA TRAINZ</span></div>
+            </a>
+            <a href="https://sites.google.com/view/ghassatrainzid/halaman-muka" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSk9xTMlrFt-l31weng2ujnwO2bDWAC3g48HErjspbdfpBif8awW0DDVEoixjErixxo8Xhp0jWoYyn7SL1YV-gTr6UVNZS8ptqZMkToi0D1bIIivPZNn-8ztME1Pb97Nd6sB6syWViRaB1ZBpboBzBeBvT-vO2-cUEmVhJ9ja9hJlGyL4QDzdgweMZT6Q/s1422/IMG_20260117_201618.jpg"></div>
+                <div class="card-body"><span class="name">Lainnya</span><span class="status">Ghassa Trainz</span></div>
+            </a>
+        </div>
+        </div>
+
+        <h2 class="gen-title" style="margin-top:50px;">skin lokomotif</h2>
+        <div class="scroll-wrapper">
+            <a href="https://ghslok.blogspot.com/2025/05/blog-post_55.html" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi2CIgyF2syXCfd3KuSU8A4AbnJz3BJQLUMJIDcmIVBqumFCHmzqk7A03PYm12pJvt0S4NcUXCVmL-rmF4oF2HCvBVTgvrf_eShAT-FaSMbpzbeHwd_g8NV13F_IFJgqcGYIvOr03nYOMZQCQgT_Gdbu2rahfKYL4QNzisXU44B8nAuIxOwtcqd8Rpu1do/s400/IMG_20250611_222518.jpg"></div>
+                <div class="card-body"><span class="name">CC201 WNB</span><span class="status">Ghassa Trainz</span></div>
+            </a>
+            <a href="https://ghslok.blogspot.com/2025/06/blog-post_14.html" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi5ZRoe9XCA9gKjSIvpeqmsrT2ZbNJIu0RUMfNTZGMFbZM7Ob_cn_ANDUCnEjpBScVN6nc5THMysWyFn0pXZK_alITUsS6-QZswaL79fwZbURL-ANkSnYB050ED7mRws20eFhWwvBB0_wtfpJU6gHje8EfnqgsEIINiFdlDJw7cYnW4kvH0oaQHv6IMvQ0/s400/IMG_20250618_183230.jpg"></div>
+                <div class="card-body"><span class="name">CC201 VINTAGE PJKA</span><span class="status">Ghassa Trainz</span></div>
+            </a>
+            <a href="https://sites.google.com/view/ghassatrainzid/halaman-muka" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSk9xTMlrFt-l31weng2ujnwO2bDWAC3g48HErjspbdfpBif8awW0DDVEoixjErixxo8Xhp0jWoYyn7SL1YV-gTr6UVNZS8ptqZMkToi0D1bIIivPZNn-8ztME1Pb97Nd6sB6syWViRaB1ZBpboBzBeBvT-vO2-cUEmVhJ9ja9hJlGyL4QDzdgweMZT6Q/s1422/IMG_20260117_201618.jpg"></div>
+                <div class="card-body"><span class="name">Lainnya</span><span class="status">Ghassa Trainz</span></div>
+            </a>
+        </div>
+        </div>
+
+        <h2 class="gen-title" style="margin-top:50px;">skin papan nama ka</h2>
+        <div class="scroll-wrapper">
+            <a href="https://papannamakaghs.blogspot.com/2026/01/ka-tambahan-sgu-kac.html" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi61XmyvV-IAMN9t290ec7iQXigK-fVDxnOSM21366_WkXZ0YuYuWMG0JhwFWEixGOMYICInu6lPGVmD1S4uB8J2uATvBQ0ZnY5hp0Zw-pWiVGjgbYEqxqxFLBbPuNrb-24lRWsh9-wOd_WzAsJ2bK9BYK6vYKMFhbAQA-vHftGRmFFXP1wR8_eNr6hJgWl/s1024/IMG_20260103_094343.jpg"></div>
+                <div class="card-body"><span class="name">KA TAMBAHAN KAC-SGU</span><span class="status">Ghassa Trainz</span></div>
+            </a>
+            <a href="https://papannamakaghs.blogspot.com/2025/12/cl-dhoho.html" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhVe2kdssaTCaFk20eTkASbHsbf9r8Z6cV8Dgl72rCudQ54XCJCzgPL6Xgi4I39ylkI4BHr61g3yqT53hApZSAgzTZigBXxtvYM6cZt-Re6IVpB_yKqzPeRF9QUjJzoaE43hZgdg_7m_nymb_HnTw4-IYaaHvo8c6McZGaK8kk49fmP3E6JI1qKBTKfEVhE/s1024/IMG_20251213_124958.jpg"></div>
+                <div class="card-body"><span class="name">CL DHOHO</span><span class="status">Ghassa Trainz</span></div>
+            </a>
+            <a href="https://sites.google.com/view/ghassatrainzid/halaman-muka" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSk9xTMlrFt-l31weng2ujnwO2bDWAC3g48HErjspbdfpBif8awW0DDVEoixjErixxo8Xhp0jWoYyn7SL1YV-gTr6UVNZS8ptqZMkToi0D1bIIivPZNn-8ztME1Pb97Nd6sB6syWViRaB1ZBpboBzBeBvT-vO2-cUEmVhJ9ja9hJlGyL4QDzdgweMZT6Q/s1422/IMG_20260117_201618.jpg"></div>
+                <div class="card-body"><span class="name">Lainnya</span><span class="status">Ghassa Trainz</span></div>
+            </a>
+        </div>
+        </div>
+
+        <h2 class="gen-title" style="margin-top:50px;">papercraft</h2>
+        <div class="scroll-wrapper">
+            <a href="https://papercraftghs.blogspot.com/2025/12/k1-23-luxury-nataru-2026.html" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgUTgHrQIzy6SQtBvlnd7CW_Ne-9TLyzsWedMhlm4jOxgJYd4b_eqPqiT00rtQDrjAgGfV81Sev6jKAezA91r_2g26ZfcK3q1uyoTt64ubba_mvg0fk7faMsbMnB44lRXeP5crx_bvzcxyWw4fQ-NdftBZQ3F-IbjGoLijQlAd5fdRWqC1Ow77XaFz1XFY/s1344/Gemini_Generated_Image_sxu4otsxu4otsxu4.png"></div>
+                <div class="card-body"><span class="name">K1 18 NATARU JUMBO 2026 SLO</span><span class="status">Ghassa Trainz</span></div>
+            </a>
+            <a href="https://papercraftghs.blogspot.com/2025/09/k2-0-78-08-cn.html" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiVoQNbv9DxX5NerQmPLhi1HPJsAW_l3yJKT2cA4Cbtu1VJeQIZzIkoG3sYkCdfYHj2I8c1kPHbSrpAySt7ZiBPmgv2u4zAmB7w75VQFwqhotdw-cRdaJs-Y5IF9RRtHyF0aVRcXbma-Wu_mBB2NW0jwfjYv0dPHN8j-Du0bQmUuqbL6vtH-2sYfXho5K0W/s871/IMG020250313_195502.jpg"></div>
+                <div class="card-body"><span class="name">K2 0 78 08</span><span class="status">Ghassa Trainz</span></div>
+            </a>
+            <a href="https://sites.google.com/view/ghassatrainzid/halaman-muka" class="member-card">
+                <div class="img-box"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSk9xTMlrFt-l31weng2ujnwO2bDWAC3g48HErjspbdfpBif8awW0DDVEoixjErixxo8Xhp0jWoYyn7SL1YV-gTr6UVNZS8ptqZMkToi0D1bIIivPZNn-8ztME1Pb97Nd6sB6syWViRaB1ZBpboBzBeBvT-vO2-cUEmVhJ9ja9hJlGyL4QDzdgweMZT6Q/s1422/IMG_20260117_201618.jpg"></div>
+                <div class="card-body"><span class="name">Lainnya</span><span class="status">Ghassa Trainz</span></div>
+            </a>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3 style="color:var(--jkt-red); font-family:'Oswald'; margin-bottom:15px;">ABOUT ARCHIVE</h3>
+                <p style="color:#888; font-size:0.9rem; line-height:1.6;">apa apa lah!</p>
+            </div>
+            <div class="feedback-form">
+                <h3 style="color:var(--jkt-red); font-family:'Oswald'; margin-bottom:15px;">KRITIK & SARAN</h3>
+                <form action="https://formspree.io/f/ghassa0990294391@gmail.com" method="POST">
+                    <input type="text" name="name" placeholder="Nama" required>
+                    <input type="text" name="name" placeholder="Email" required>
+                    <textarea name="message" rows="3" placeholder="Pesan Anda..." required></textarea>
+                    <button type="submit" class="btn-submit">KIRIM KE EMAIL</button>
+                </form>
+            </div>
+        </div>
+        <p style="text-align:center; margin-top:50px; font-size:0.7rem; color:#444;">&copy; 2026 GHASSA TRAINZ WEB VOL.5</p>
+    </footer>
+ <script>
+        const audioPlayer = document.getElementById('main-audio');
+        const trackInfo = document.getElementById('track-info');
+
+        function toggleNightMode() {
+            document.body.classList.toggle('dark-mode');
+            const icon = document.getElementById('mode-icon');
+            const text = document.getElementById('mode-text');
+            if(document.body.classList.contains('dark-mode')) {
+                icon.innerText = '☀️'; text.innerText = 'LIGHT';
+            } else {
+                icon.innerText = '🌙'; text.innerText = 'NIGHT';
+            }
+        }
+
+        function toggleMusic() {
+            const panel = document.getElementById('music-panel');
+            panel.style.display = (panel.style.display === 'block') ? 'none' : 'block';
+        }
+
+        // FUNGSI MEMUTAR LAGU ASLI
+        function playSong(title, url) {
+            audioPlayer.src = url;
+            audioPlayer.play();
+            trackInfo.innerText = "Playing: " + title;
+        }
+
+        function controlAudio(action) {
+            if(action === 'play') audioPlayer.play();
+            if(action === 'pause') audioPlayer.pause();
+        }
+
+        function setVolume(val) {
+            audioPlayer.volume = val;
+        }
+    </script>
+    
+</body>
+</html>
